@@ -1,0 +1,13 @@
+{
+  "name": "duenudge",
+  "version": "0.1.0",
+  "description": "Chase late invoices without the awkwardness: overdue status, escalating reminder drafts and statutory late-payment interest.",
+  "type": "module",
+  "bin": { "duenudge": "bin/duenudge.js" },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["freelance", "invoice", "late payment", "reminder", "cli"],
+  "license": "MIT"
+}
