@@ -1,0 +1,7 @@
+number,client,contact,email,amount,currency,issued,due,paid,description
+INV-1001,Brightside Studio,Maya Patel,maya@brightside.example,1200.00,GBP,2026-03-01,2026-03-31,2026-04-04,website redesign phase 1
+INV-1002,Northwind Ltd,James Okafor,accounts@northwind.example,2450.00,GBP,2026-03-20,2026-04-19,,API integration work (March)
+INV-1003,Lumen Labs,Sara Lindqvist,sara@lumenlabs.example,780.00,EUR,2026-04-10,2026-05-10,,brand illustrations
+INV-1004,Acme Corp,,ap@acme.example,5600.00,USD,2026-04-25,2026-05-25,,mobile app sprint 3
+INV-1005,Pebble & Co,Tom Reyes,tom@pebble.example,950.00,GBP,2026-05-01,2026-05-31,,copywriting retainer (May)
+INV-1006,Kestrel Health,Dr Anika Rao,finance@kestrel.example,12500.00,GBP,2026-02-15,2026-03-17,,data platform build

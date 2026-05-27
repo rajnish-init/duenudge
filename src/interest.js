@@ -17,17 +17,20 @@ export function ukCompensation(amount) {
 
 /**
  * opts: { mode: 'none' | 'uk' | 'custom', baseRate (uk, % e.g. 4.0), rate (custom annual %) }
- * returns { annualRate, dailyInterest, interest, compensation, total }
+ * currency: fixed compensation is set in sterling, so it's only added to GBP invoices.
+ * returns { basis: null | 'uk-act' | 'contract', annualRate, dailyInterest, interest, compensation, total }
  */
-export function lateCharges(amount, daysLate, opts = { mode: 'none' }) {
-  const none = { annualRate: 0, dailyInterest: 0, interest: 0, compensation: 0, total: round2(amount) };
+export function lateCharges(amount, daysLate, opts = { mode: 'none' }, currency = 'GBP') {
+  const none = { basis: null, annualRate: 0, dailyInterest: 0, interest: 0, compensation: 0, total: round2(amount) };
   if (daysLate <= 0 || !opts || opts.mode === 'none') return none;
   let annualRate;
   let compensation = 0;
+  let basis = 'contract';
   if (opts.mode === 'uk') {
     if (!Number.isFinite(opts.baseRate)) throw new Error('UK statutory interest needs the Bank of England base rate (e.g. --base-rate 4)');
     annualRate = 8 + opts.baseRate;
-    compensation = ukCompensation(amount);
+    basis = 'uk-act';
+    if (currency === 'GBP') compensation = ukCompensation(amount);
   } else if (opts.mode === 'custom') {
     if (!Number.isFinite(opts.rate)) throw new Error('custom interest needs --rate <annual %>');
     annualRate = opts.rate;
@@ -37,6 +40,7 @@ export function lateCharges(amount, daysLate, opts = { mode: 'none' }) {
   const dailyInterest = (amount * (annualRate / 100)) / 365;
   const interest = dailyInterest * daysLate;
   return {
+    basis,
     annualRate,
     dailyInterest: round2(dailyInterest),
     interest: round2(interest),
